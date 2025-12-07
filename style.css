@@ -1,0 +1,528 @@
+body{
+    background-color: #1b1b1b;
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    color: white;
+    font-family: quicksand, sans-serif;
+    user-select: none;
+    display: flex;
+}
+
+button{
+    text-decoration: none;
+    border: none;
+    font-family: quicksand, sans-serif;
+}
+
+button:hover{
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+input{
+    outline: none;
+    border: none;
+    text-decoration: none;
+    font-family: quicksand, sans-serif;
+}
+
+@font-face {
+    font-family: quicksand;
+    src: url('Quicksand-SemiBold.ttf');
+}
+
+.sideControlDiv{
+    width: 22%;
+    background-color: #282c32;
+    height: 100%;
+    text-align: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 15px;
+}
+
+.sideControlDiv > *:not(:first-child) {
+    max-width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.webTitle{
+    font-size: 20px;
+    border-bottom: 2px solid #3a3f46;
+    padding-bottom: 20px;
+}
+
+.balanceDiv{
+    display: flex;
+    width: 100%;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+    color: rgb(158, 158, 158);
+    justify-content: start;
+}
+
+.balanceTitle{
+    margin-right: 2.5%;
+}
+
+.balanceDisplay{
+    margin-left: 2.5%;
+    overflow: hidden;
+    text-overflow: ellipsis; 
+    white-space: nowrap;
+}
+
+.betDisplay{
+    display: flex;
+    margin-top: 20px;
+    align-items: center;
+    width: 100%;
+    overflow: hidden;
+}
+
+.inputBet{
+    height: 40px;
+    border-radius: 5px;
+    background-color: #47545c;
+    border: 3px solid #616f7a;
+    color: white;
+    box-sizing: border-box;
+    padding: 10px;
+    font-size: 16px;
+    margin-left: 10px;
+    appearance: textfield;
+    width: 100%;
+}
+
+.betCurrency{
+    font-size: 20px;
+}
+
+.buttonChangeBet{
+    margin-top: 10px;
+    height: 32px;
+    box-sizing: border-box;
+}
+
+.changeInputButton{
+    font-size: 16px;
+    width: 40%;
+    height: 100%;
+    border-radius: 5px;
+    background-color: #59616d;
+    color: white;
+    border: rgb(143, 152, 154) 2px solid;
+}
+
+.placeBet{
+    margin-top: 10px;
+    width: 100%;
+    height: 40px;
+    border-radius: 5px;
+    background-color: #3cb371;
+    color: white;
+    font-size: 18px;
+}
+
+.difficultyChoiceDiv{
+    display: flex;
+    box-sizing: border-box;
+    justify-content: center;
+    margin-top: 25px;
+    border: 2px solid #3a3f46;
+    height: 35px;
+    border-radius: 5px;
+}
+
+.difficultyChoice{
+    width: 33%;
+    font-size: 12px;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-radius: 0px;
+}
+
+.difficultyChoiceDiv > :nth-child(even){
+    border-left: 2px solid #3a3f46;
+    border-right: 2px solid #3a3f46;
+}
+
+.difficultyChoice.selectedDifficulty{
+    background-color: #395b8d;
+}
+
+.difficultyChoice:hover{
+    cursor: pointer;
+}
+
+.difficultyChoice:hover:not(.selectedDifficulty){
+    background-color: #395b8d33;
+}
+
+.maxBallDisplay{
+    font-size: 14px;
+    margin-top: 10px;
+    color: rgb(158, 158, 158);
+}
+
+.plinkoBoardDisplay{
+    width: 78%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.plinkoPinDiv{
+    width: 100%;
+    height: 90%;
+}
+
+.rowPinDiv{
+    width: 100%;
+    align-items: center;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.pinDiv{
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: white;
+}
+
+.multiplierDiv{
+    height: 10%;
+    width: 100%;
+    display: flex;
+    gap: 7px;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.multiplier{
+    width: 30px;
+    height: 30px;
+    border-radius: 5px;
+    font-size: 13px;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    display: flex;
+    color: #1b1b1b;
+}
+
+.ballStartPoint{
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: #1b1b1b;
+    top: 3%;
+}
+
+.activeBall{
+    height: 15px;
+    width: 15px;
+    position: absolute;
+    border-radius: 50%;
+    z-index: 9999;
+    background-color: rgb(209, 164, 32);
+}
+
+.errorAlert{
+    margin-top: 40px;
+    font-style: italic;
+    color: red;
+    font-size: 13px;
+    opacity: 0;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(15px); }
+}
+
+.resetGame{
+    position: relative;
+    padding: 5px;
+    width: 40%;
+    height: 20px;
+    top: 25%;
+    border: 3px solid rgb(84, 24, 24);
+    border-radius: 5px;
+    background-color: rgb(200, 53, 53);
+}
+
+.resetGame:hover{
+    cursor: pointer;
+    opacity: 0.7;
+}
+
+@media screen and (max-width: 420px) {
+    body{
+        background-color: #1b1b1b;
+        width: 100dvw;
+        height: 100dvh;
+        margin: 0;
+        color: white;
+        font-family: quicksand, sans-serif;
+        user-select: none;
+        display: flex;
+        flex-direction: column-reverse;
+        touch-action: manipulation;
+    }
+    
+    .sideControlDiv{
+        width: 100%;
+        background-color: #282c32;
+        height: 45%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+    
+    .sideControlDiv > *:not(:first-child) {
+        max-width: 80%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .webTitle{
+        display: none;
+    }
+    
+    .balanceDiv{
+        width: 100%;
+        margin-top: 15px;
+        box-sizing: border-box;
+        color: rgb(158, 158, 158);
+    }
+    
+    .balanceTitle{
+        margin-right: 2.5%;
+    }
+    
+    .balanceDisplay{
+        margin-left: 2.5%;
+        overflow: hidden;
+        text-overflow: ellipsis; 
+        white-space: nowrap;
+    }
+    
+    .betDisplay{
+        position: relative;
+        display: flex;
+        margin-top: -10%;
+        left: 20%;
+        align-items: center;
+        width: 40%;
+        overflow: hidden;
+    }
+    
+    .inputBet{
+        height: 40px;
+        border-radius: 5px;
+        background-color: #47545c;
+        border: 3px solid #616f7a;
+        color: white;
+        box-sizing: border-box;
+        padding: 10px;
+        font-size: 16px;
+        margin-left: 10px;
+        appearance: textfield;
+        width: 100%;
+    }
+    
+    .betCurrency{
+        font-size: 20px;
+    }
+    
+    .buttonChangeBet{
+        position: relative;
+        margin-top: 10px;
+        height: 32px;
+        box-sizing: border-box;
+        transform: translateX(28.5%);
+    }
+    
+    .changeInputButton{
+        font-size: 16px;
+        width: 20%;
+        height: 100%;
+        border-radius: 5px;
+        background-color: #59616d;
+        color: white;
+        border: rgb(143, 152, 154) 2px solid;
+    }
+    
+    .placeBet{
+        width: 40%;
+        transform: translateX(50%);
+        height: 40px;
+        border-radius: 5px;
+        background-color: #3cb371;
+        color: white;
+        font-size: 18px;
+    }
+    
+    .difficultyChoiceDiv{
+        display: flex;
+        box-sizing: border-box;
+        justify-content: center;
+        margin-top: -8%;
+        transform: translateX(-42%);
+        border: 2px solid #3a3f46;
+        height: 35px;
+        border-radius: 5px;
+        width: 50%;
+    }
+    
+    .difficultyChoice{
+        width: 33%;
+        font-size: 12px;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        border-radius: 0px;
+    }
+    
+    .difficultyChoiceDiv > :nth-child(even){
+        border-left: 2px solid #3a3f46;
+        border-right: 2px solid #3a3f46;
+    }
+    
+    .difficultyChoice.selectedDifficulty{
+        background-color: #395b8d;
+    }
+    
+    .difficultyChoice:hover{
+        cursor: pointer;
+    }
+    
+    .difficultyChoice:hover:not(.selectedDifficulty){
+        background-color: #395b8d33;
+    }
+    
+    .maxBallDisplay{
+        font-size: 14px;
+        margin-top: -17%;
+        transform: translateX(35%);
+        color: rgb(158, 158, 158);
+    }
+    
+    .plinkoBoardDisplay{
+        width: 100%;
+        height: 100%;
+        box-sizing: border-box;
+        padding: 5%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .plinkoPinDiv{
+        width: 100%;
+        height: 80%;
+    }
+    
+    .rowPinDiv{
+        width: 100%;
+        align-items: center;
+        box-sizing: border-box;
+        display: flex;
+        justify-content: center;
+    }
+    
+    .pinDiv{
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background-color: white;
+    }
+    
+    .multiplierDiv{
+        height: 10%;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        gap: 8px;
+    }
+    
+    .multiplier{
+        width: 25px;
+        height: 25px;
+        border-radius: 5px;
+        font-size: 13px;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        display: flex;
+        color: #1b1b1b;
+    }
+    
+    .ballStartPoint{
+        position: absolute;
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        background-color: #1b1b1b;
+        top: 3%;
+    }
+    
+    .activeBall{
+        height: 15px;
+        width: 15px;
+        position: absolute;
+        border-radius: 50%;
+        z-index: 9999;
+        background-color: rgb(209, 164, 32);
+    }
+    
+    .errorAlert{
+        margin-top: 10px;
+        font-style: italic;
+        color: red;
+        font-size: 13px;
+        opacity: 0;
+        transform: translateX(-30%);
+    }
+    
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(15px); }
+    }
+    
+    .resetGame{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        box-sizing: border-box;
+        width: 40%;
+        height: 40px;
+        margin-top: -12%;
+        transform: translateX(-60%);
+        border: 1px solid rgb(84, 24, 24);
+        border-radius: 5px;
+        background-color: rgb(200, 53, 53);
+    }
+    
+}

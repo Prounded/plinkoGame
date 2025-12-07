@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>Quantum Roll</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="plinkoIcon.png">
+</head>
+<body>
+    <div class="sideControlDiv">
+        <div class="webTitle">Quantum Roll</div>
+
+        <div class="balanceDiv">
+            <div class="balanceTitle">Balance</div>
+            :
+            <div class="balanceDisplay"></div>
+        </div>
+
+        <div class="betDisplay">
+            <div class="betCurrency">$</div>
+            <input class="inputBet" type="number" placeholder="0"></input>
+        </div>
+        
+        <div class="buttonChangeBet">
+            <button class="changeInputButton" data-inputValue="0.5">&frac12;</button>
+            <button class="changeInputButton" data-inputValue="2">2x</button>
+        </div>
+        
+        <div class="difficultyChoiceDiv">
+            <div class="difficultyChoice" data-difficulty="easy">Easy</div>
+            <div class="difficultyChoice selectedDifficulty" data-difficulty="medium">Medium</div>
+            <div class="difficultyChoice" data-difficulty="hard">Hard</div>
+        </div>
+
+        <div class="errorAlert"></div>
+        <button class="placeBet" data-state="active">Bet</button>
+        <div class="maxBallDisplay"></div>
+
+        <div class="resetGame">Reset</div>
+    </div>
+
+    <div class="plinkoBoardDisplay">
+        <div class="plinkoPinDiv"></div>
+        <div class="multiplierDiv"></div>
+    </div>
+
+    <div class="ballStartPoint"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
